@@ -1,30 +1,31 @@
 # AOM 2026 Planner
 
-本地运行：
+A lightweight personal planner for the Academy of Management 2026 Annual Meeting, a major annual conference for management and organization scholars. The original full program is published by AOM at: <https://events.aom.org/events/aom-2026>.
 
-```powershell
-node .\server.js
-```
+Live site: <https://queenie063.github.io/aom2026-planner/>
 
-然后打开：
+## Features
 
-```text
-http://127.0.0.1:4317
-```
+- Search the full AOM 2026 program by session title, paper title, author, affiliation, abstract, and keywords.
+- Select sessions or individual papers with a single heart toggle.
+- Preserve selected paper details, including authors and abstracts, in browser local storage.
+- View papers and abstracts inside each session.
+- Export selected items as JSON, CSV, Word-compatible `.doc`, or browser print-to-PDF.
+- Display conference times in the same clock format used by the official AOM program.
 
-Features:
+## Files
 
-- Loads the AOM 2026 full program from the official API.
-- Searches session title, paper title, authors, abstract, and keywords.
-- Selects sessions or papers with a single heart toggle.
-- Saves paper abstracts and authors into browser local storage.
-- Exports JSON, CSV, Word-compatible `.doc`, or browser print-to-PDF.
-- Displays conference time in the official AOM timezone, Eastern Time.
+- `index.html` - main application shell.
+- `styles.css` - page layout and visual styling.
+- `app.js` - search, selection, local storage, detail view, and export logic.
+- `data/program.json` - bundled static AOM 2026 program data for GitHub Pages.
+- `server.js` - optional local proxy for refreshing live data from the AOM API.
+- `scripts/build-static-data.js` - rebuilds `data/program.json` from the local proxy.
+- `.github/workflows/deploy-pages.yml` - GitHub Pages deployment workflow.
 
-Static deployment:
+## Notes
 
-```powershell
-node .\scripts\build-static-data.js
-```
-
-The generated `data/program.json` lets the app run on GitHub Pages without the local Node proxy.
+- The GitHub Pages version uses the bundled `data/program.json`, so it does not require a running backend.
+- The bundled data file is large because it includes session details, paper authors, and abstracts for full offline-style search.
+- To refresh the static data locally, run `node .\server.js`, then run `node .\scripts\build-static-data.js`, and push the updated `data/program.json`.
+- Selection data is stored only in the current browser through `localStorage`; it is not synced across devices.
